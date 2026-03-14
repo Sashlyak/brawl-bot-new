@@ -17,20 +17,20 @@ def calculate_price(brawler_name: str, current_trophies: int, desired_trophies: 
         return -1
     trophy_difference = desired_trophies - current_trophies
     name = brawler_name.lower().strip()
-    multiplier = 0.3
+    multiplier = 0.1
     hard_brawlers = [
         "мортис", "пайпер", "мэг", "бонни", "динамайк", "кольт", "гром", "базз", "корделиус", "роза", "8-бит",
         "белль", "финкс", "нани", "R-T"
     ]
 
     very_hard_brawlers = [
-        "спайк", "амбер", "честер", "мелоди", "сэнди", "тик"
+        "спайк", "амбер", "мелоди", "сэнди", "тик", "чак"
     ]
 
     if name in hard_brawlers:
-        multiplier = 0.5
+        multiplier = 0.2
     elif name in very_hard_brawlers:
-        multiplier = 0.6
+        multiplier = 0.4
     price = trophy_difference * multiplier
     return round(price, 2)
 
